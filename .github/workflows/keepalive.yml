@@ -1,0 +1,16 @@
+name: instabox-keepalive
+on:
+  schedule:
+    - cron: '7,16,25,34,43,52 * * * *'
+  workflow_dispatch:
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Renew Instabox lease
+        env:
+          INSTABOX_API_KEY: ${{ secrets.INSTABOX_API_KEY }}
+          INSTABOX_LEASE_TTL: '900'
+        run: |
+          curl -Ls https://raw.githubusercontent.com/ailg666/instabox-keepalive/main/keepalive.sh -o keepalive.sh
+          sh keepalive.sh --once
